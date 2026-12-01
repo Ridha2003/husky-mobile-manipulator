@@ -1,6 +1,9 @@
 # Husky mobile manipulator: UR3 → UR5 migration and behaviour-tree orchestration
 
 **Robotics internship, Enova Robotics (summer 2026).** Ahmed Ridha Melayah
+· Academic supervisor: Walid Ben Haj Othman (MedTech) · Institution supervisor: Jasser Zaag
+
+📄 **Full report (79 pages):** [docs/INT102_Report_Husky_UR5.pdf](docs/INT102_Report_Husky_UR5.pdf)
 
 A simulated mobile manipulator, a Clearpath Husky base with a Universal Robots arm and an RH-P12-RN
 parallel gripper, that autonomously fetches a requested item from a table and brings it back. Built with
