@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+
+<launch>
+
+  <arg name="laser_enabled" default="true"/>
+  <arg name="camera_h_enabled" default="true"/>
+  <arg name="use_effort" default="false"/>
+  <arg name="paused" default="false"/>
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(find husky_ur3_gazebo)/worlds/big_room.world"/>
+    <arg name="paused" value="$(arg paused)"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="gui" value="true"/>
+    <arg name="headless" value="false"/>
+    <arg name="debug" value="false"/>
+  </include>
+
+
+  <!-- Spawn in the corner of the room, facing toward the center/table -->
+  <include file="$(find husky_ur3_gazebo)/launch/spawn_husky_ur5.launch">
+    <arg name="x" value="-8.0"/>
+    <arg name="y" value="-8.0"/>
+    <arg name="yaw" value="0.7854"/>
+    <arg name="laser_enabled" value="$(arg laser_enabled)"/>
+    <arg name="camera_h_enabled" value="$(arg camera_h_enabled)"/>
+    <arg name="use_effort" value="$(arg use_effort)"/>
+  </include>
+
+  <!-- Random obstacle field - different layout every launch, see the script
+       for the exclusion zones (spawn corner, table, room walls, each other) -->
+  <arg name="obstacle_seed" default=""/>
+  <node name="spawn_random_obstacles" pkg="husky_ur3_gazebo" type="spawn_random_obstacles.py" output="screen">
+    <param name="seed" value="$(arg obstacle_seed)" if="$(eval obstacle_seed != '')"/>
+  </node>
+
+</launch>

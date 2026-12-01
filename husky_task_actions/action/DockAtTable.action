@@ -1,0 +1,11 @@
+# Precise closed-loop docking at the given table's standoff point. Only does
+# the mechanical work (send goal, fine_dock, one retry with full path
+# planning if still >0.8m short) - the task-level decision of what to do if
+# docking still fails belongs to the caller (the BT's Fallback branch in the
+# planned final architecture), not this action.
+string table_id
+---
+bool success
+string failure_reason
+float32 distance_to_dock
+---

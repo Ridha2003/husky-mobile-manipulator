@@ -1,0 +1,10 @@
+# Tuck the arm, back away from the table, and drive back to the fixed spawn
+# corner. No goal parameters - the spawn point is a single global constant,
+# not per-table.
+---
+bool success
+# Reported unconditionally (unlike 'success', which also folds in the
+# separately-flaky arm-tuck check) so a caller can gate purely on whether the
+# base actually made it back, ignoring the arm-tuck component.
+float32 distance_from_spawn
+---

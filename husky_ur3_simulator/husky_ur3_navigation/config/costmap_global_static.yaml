@@ -7,4 +7,3 @@ inflation:
 plugins:
   - {name: static,                  type: "costmap_2d::StaticLayer"}
   - {name: inflation,               type: "costmap_2d::InflationLayer"}
-  - {name: virtual,                    type: "virtual_navigation_layers::VirtualLayer"}

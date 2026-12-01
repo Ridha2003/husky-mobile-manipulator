@@ -1,0 +1,57 @@
+<?xml version='1.0'?>
+<sdf version='1.4'>
+  <model name='table'>
+    <static>1</static>
+    <link name='link'>
+      <collision name='top_collision'>
+        <pose>0 0 0.475 0 0 0</pose>
+        <geometry><box><size>1.2 0.8 0.05</size></box></geometry>
+      </collision>
+      <visual name='top_visual'>
+        <pose>0 0 0.475 0 0 0</pose>
+        <geometry><box><size>1.2 0.8 0.05</size></box></geometry>
+        <material><script><name>Gazebo/Wood</name></script></material>
+      </visual>
+      <collision name='leg_fl_collision'>
+        <pose>0.55 0.35 0.225 0 0 0</pose>
+        <geometry><cylinder><radius>0.03</radius><length>0.45</length></cylinder></geometry>
+      </collision>
+      <visual name='leg_fl_visual'>
+        <pose>0.55 0.35 0.225 0 0 0</pose>
+        <geometry><cylinder><radius>0.03</radius><length>0.45</length></cylinder></geometry>
+        <material><script><name>Gazebo/Wood</name></script></material>
+      </visual>
+      <collision name='leg_fr_collision'>
+        <pose>0.55 -0.35 0.225 0 0 0</pose>
+        <geometry><cylinder><radius>0.03</radius><length>0.45</length></cylinder></geometry>
+      </collision>
+      <visual name='leg_fr_visual'>
+        <pose>0.55 -0.35 0.225 0 0 0</pose>
+        <geometry><cylinder><radius>0.03</radius><length>0.45</length></cylinder></geometry>
+        <material><script><name>Gazebo/Wood</name></script></material>
+      </visual>
+      <!-- Near-side (approach-facing) legs are inset further from the edge than
+           the far legs, leaving a leg-free overhang strip along the front edge
+           (where the bottle/glass sit) so the robot can tuck in close enough
+           for the ~500mm-reach arm without hitting a leg. -->
+      <collision name='leg_bl_collision'>
+        <pose>-0.35 0.35 0.225 0 0 0</pose>
+        <geometry><cylinder><radius>0.03</radius><length>0.45</length></cylinder></geometry>
+      </collision>
+      <visual name='leg_bl_visual'>
+        <pose>-0.35 0.35 0.225 0 0 0</pose>
+        <geometry><cylinder><radius>0.03</radius><length>0.45</length></cylinder></geometry>
+        <material><script><name>Gazebo/Wood</name></script></material>
+      </visual>
+      <collision name='leg_br_collision'>
+        <pose>-0.35 -0.35 0.225 0 0 0</pose>
+        <geometry><cylinder><radius>0.03</radius><length>0.45</length></cylinder></geometry>
+      </collision>
+      <visual name='leg_br_visual'>
+        <pose>-0.35 -0.35 0.225 0 0 0</pose>
+        <geometry><cylinder><radius>0.03</radius><length>0.45</length></cylinder></geometry>
+        <material><script><name>Gazebo/Wood</name></script></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,9 @@
+# Open the gripper, reach for the given item (trying multiple wrist-pitch
+# angles internally), and on success close the gripper and rigidly attach
+# it. item_id must be a key in the capability server's ITEMS table (e.g.
+# 'bottle', 'glass', or later 'bottle_red' etc).
+string item_id
+---
+bool success
+int32 pitch_attempt_index
+---

@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>husky_bt_orchestrator</name>
+  <version>0.0.1</version>
+  <description>
+    Behaviour-tree orchestrator (BT.CPP v4 + Groot2 live monitoring) for the
+    Husky/UR5 mobile-manipulator fetch task. Phase 2 adds the real
+    bt_orchestrator_node, whose six leaves are thin actionlib clients calling
+    into husky_task_actions/task_capability_server.py.
+  </description>
+  <maintainer email="ahmedridha.melayah@medtech.tn">husky</maintainer>
+  <license>BSD</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>roscpp</depend>
+  <depend>actionlib</depend>
+  <depend>husky_task_actions</depend>
+  <depend>behaviortree_cpp</depend>
+</package>

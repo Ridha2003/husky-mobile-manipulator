@@ -1,0 +1,5 @@
+# Tuck the arm into its 'home' pose before driving. No goal parameters -
+# always the same target regardless of table/item.
+---
+bool success
+---

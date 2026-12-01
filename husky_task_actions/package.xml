@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>husky_task_actions</name>
+  <version>0.0.1</version>
+  <description>
+    Actionlib action definitions for the Husky/UR5 fetch-task capability
+    server: tuck, navigate-to-table, dock-at-table, reach-and-grasp,
+    retreat-and-return, place-gently. Message-generation-only package (no
+    executable nodes) shared between task_capability_server.py (the Python
+    action server hosting the proven task logic) and the planned BT.CPP
+    orchestrator (a C++ actionlib client).
+  </description>
+  <maintainer email="ahmedridha.melayah@medtech.tn">husky</maintainer>
+  <license>BSD</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <build_depend>actionlib_msgs</build_depend>
+  <build_depend>message_generation</build_depend>
+  <exec_depend>actionlib_msgs</exec_depend>
+  <exec_depend>message_runtime</exec_depend>
+</package>

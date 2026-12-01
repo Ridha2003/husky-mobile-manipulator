@@ -1,0 +1,10 @@
+# Top-level "fetch this item and bring it back to spawn" request, hosted by the
+# BT orchestrator node (not the Python capability server). item_id must be a
+# key the orchestrator knows: bottle_/glass_ + red/green/blue, e.g. 'bottle_red'
+# (see kItemToTable in bt_orchestrator_node.cpp).
+string item_id
+---
+bool success
+string message
+---
+string current_phase

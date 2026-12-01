@@ -1,0 +1,215 @@
+<?xml version="1.0"?>
+<sdf version='1.6'>
+  <world name='default'>
+    <!-- Lets the task script rigidly attach/detach an object to the gripper -->
+    <plugin name="ros_link_attacher_plugin" filename="libgazebo_ros_link_attacher.so"/>
+    <light name='sun' type='directional'>
+      <cast_shadows>1</cast_shadows>
+      <pose frame=''>0 0 10 0 -0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+    <model name='ground_plane'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>100</mu>
+                <mu2>50</mu2>
+              </ode>
+              <torsional>
+                <ode/>
+              </torsional>
+            </friction>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <visual name='visual'>
+          <cast_shadows>0</cast_shadows>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type='adiabatic'/>
+    <physics name='default_physics' default='0' type='ode'>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <scene>
+      <ambient>0.4 0.4 0.4 1</ambient>
+      <background>0.7 0.7 0.7 1</background>
+      <shadows>1</shadows>
+    </scene>
+    <audio>
+      <device>default</device>
+    </audio>
+    <wind/>
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <latitude_deg>0</latitude_deg>
+      <longitude_deg>0</longitude_deg>
+      <elevation>0</elevation>
+      <heading_deg>0</heading_deg>
+    </spherical_coordinates>
+
+    <!-- 20m x 20m open arena, big enough to drive/turn freely in -->
+    <model name='big_room'>
+      <static>1</static>
+      <pose frame=''>0 0 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='wall_north_collision'>
+          <pose>0 10 1.25 0 0 0</pose>
+          <geometry><box><size>20.15 0.15 2.5</size></box></geometry>
+        </collision>
+        <visual name='wall_north_visual'>
+          <pose>0 10 1.25 0 0 0</pose>
+          <geometry><box><size>20.15 0.15 2.5</size></box></geometry>
+          <material><script><name>Gazebo/Bricks</name></script></material>
+        </visual>
+        <collision name='wall_south_collision'>
+          <pose>0 -10 1.25 0 0 0</pose>
+          <geometry><box><size>20.15 0.15 2.5</size></box></geometry>
+        </collision>
+        <visual name='wall_south_visual'>
+          <pose>0 -10 1.25 0 0 0</pose>
+          <geometry><box><size>20.15 0.15 2.5</size></box></geometry>
+          <material><script><name>Gazebo/Bricks</name></script></material>
+        </visual>
+        <collision name='wall_east_collision'>
+          <pose>10 0 1.25 0 0 1.5708</pose>
+          <geometry><box><size>20.15 0.15 2.5</size></box></geometry>
+        </collision>
+        <visual name='wall_east_visual'>
+          <pose>10 0 1.25 0 0 1.5708</pose>
+          <geometry><box><size>20.15 0.15 2.5</size></box></geometry>
+          <material><script><name>Gazebo/Bricks</name></script></material>
+        </visual>
+        <collision name='wall_west_collision'>
+          <pose>-10 0 1.25 0 0 1.5708</pose>
+          <geometry><box><size>20.15 0.15 2.5</size></box></geometry>
+        </collision>
+        <visual name='wall_west_visual'>
+          <pose>-10 0 1.25 0 0 1.5708</pose>
+          <geometry><box><size>20.15 0.15 2.5</size></box></geometry>
+          <material><script><name>Gazebo/Bricks</name></script></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Three tables, spread around the room away from the spawn corner
+         (-8,-8), each holding one bottle and one glass in its own colour.
+         model:// resolves by directory name, and Gazebo's own cached stock
+         "table" model (~/.gazebo/models/table, top at z=1.0) shadows a
+         same-named custom model - hence "grasp_table" instead of "table".
+         Item xy = table center + (-0.55, -0.15 bottle / +0.15 glass) rotated
+         by the table's yaw (the leg-free overhang strip on the table's local
+         -x side - see models/grasp_table/model.sdf); z nudged 1cm above the
+         table's exact top surface (0.5) so ODE's first-step collision check
+         doesn't miss the table at flush zero-clearance contact. -->
+
+    <!-- table_1: red, unchanged position/yaw from the original single-table setup -->
+    <include>
+      <uri>model://grasp_table</uri>
+      <name>table_1</name>
+      <pose>3 3 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://bottle_red</uri>
+      <name>bottle_red</name>
+      <pose>2.45 2.85 0.51 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://glass_red</uri>
+      <name>glass_red</name>
+      <pose>2.45 3.15 0.51 0 0 0</pose>
+    </include>
+
+    <!-- table_2: green. Relocated from (-4,6) to (-4,2) - the original spot
+         left only ~3.6m clear to the north wall, and a robot that drifted
+         during a failed retreat/recovery cycle there got boxed in between
+         the table, a nearby obstacle, and the wall (tipped over once - see
+         task_capability_server.py's TABLES comment). (-4,2) gives 8m of
+         clearance to the north wall instead. -->
+    <include>
+      <uri>model://grasp_table</uri>
+      <name>table_2</name>
+      <pose>-4 2 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://bottle_green</uri>
+      <name>bottle_green</name>
+      <pose>-4.55 1.85 0.51 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://glass_green</uri>
+      <name>glass_green</name>
+      <pose>-4.55 2.15 0.51 0 0 0</pose>
+    </include>
+
+    <!-- table_3: blue, yaw=pi (faces the opposite way, overhang/dock side now local +x in world) -->
+    <include>
+      <uri>model://grasp_table</uri>
+      <name>table_3</name>
+      <pose>6 -5 0 0 0 3.14159265</pose>
+    </include>
+    <include>
+      <uri>model://bottle_blue</uri>
+      <name>bottle_blue</name>
+      <pose>6.55 -4.85 0.51 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://glass_blue</uri>
+      <name>glass_blue</name>
+      <pose>6.55 -5.15 0.51 0 0 0</pose>
+    </include>
+
+    <!-- Obstacles are no longer static here - they're spawned at random
+         positions each launch by husky_ur3_gazebo/scripts/spawn_random_obstacles.py
+         (see husky_ur3_big_room.launch), so the robot has to rely on its own
+         obstacle avoidance rather than memorizing a fixed layout. -->
+
+    <gui fullscreen='0'>
+      <camera name='user_camera'>
+        <pose frame=''>-2 -8 8 0 0.5 1.2</pose>
+        <view_controller>orbit</view_controller>
+        <projection_type>perspective</projection_type>
+      </camera>
+    </gui>
+  </world>
+</sdf>

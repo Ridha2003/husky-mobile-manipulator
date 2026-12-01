@@ -113,6 +113,23 @@ $ roslaunch husky_ur3_navigation husky_ur3_in_HRI_lab_amcl.launch
 - To use ```effort_interface```, set ```use_effort``` to ```true``` in ```spawn_husky.launch```. This option is only available for UR3 model.
 
 
+## Fetch-task demo (behaviour tree orchestration)
+Extra packages: `husky_task_actions` (action definitions), `husky_bt_orchestrator`
+(BT.CPP v4 orchestrator). Extra dependencies: [BehaviorTree.CPP](https://github.com/BehaviorTree/BehaviorTree.CPP) v4,
+[gazebo_ros_link_attacher](https://github.com/pal-robotics/gazebo_ros_link_attacher) (used by `big_room.world`),
+and optionally [Groot2](https://www.behavior-tree.dev/groot/) to watch the tree live (port 1667).
+
+```
+$ roslaunch husky_bt_orchestrator fetch_demo.launch          # gui:=false to skip the Tk picker
+```
+Architecture:
+- `task_capability_server.py` exposes six actions: `tuck_arm`, `navigate_to_table`, `dock_at_table`,
+  `reach_and_grasp_item`, `retreat_and_return`, `place_item_gently`.
+- `bt_orchestrator_node` runs `trees/fetch_item.xml` and hosts the `fetch_item_task` action
+  (`item_id` is one of `bottle_`/`glass_` + `red`/`green`/`blue`; each colour sits on its own table).
+- `task_gui.py` is a Tk front-end; `test_fetch_item.py` is a command-line client:
+  `rosrun husky_ur3_gripper_moveit_config test_fetch_item.py`.
+
 ## How to use gripper?
 ```
 - gripper open

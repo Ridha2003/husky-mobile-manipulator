@@ -27,7 +27,12 @@
   <joint name="husky_ur5_joint" type="fixed">
     <parent link="top_plate_link" />
     <child link = "ur5_base_link" />
-         <origin xyz="0.25 0 0.01" rpy="0.0 0.0 -1.57" />
+    <!-- Raised from the UR3 config's 0.01: the UR5's straight-arm reach
+         (~820mm) is nearly double the UR3's (~460mm), so mounting it at
+         the same low height as UR3 let the default zero-pose arm
+         intersect the ground/chassis and get violently flung apart by
+         the physics engine on the very first simulation step. -->
+         <origin xyz="0.25 0 0.35" rpy="0.0 0.0 -1.57" />
   </joint>
 
    <joint name="ur5_gripper_joint" type="fixed">

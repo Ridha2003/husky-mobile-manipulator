@@ -1,0 +1,58 @@
+<root BTCPP_format="4" main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="FetchItemTask">
+      <!-- Even this very first tuck (before any driving, arm empty, nothing
+           nearby - see CLEARANCE_FROM_SPAWN) has been observed to fail
+           retreat_arm()'s ground-truth home check; the underlying go()/
+           _near_home() flakiness is pre-existing and already documented in
+           task_capability_server.py's own comments, not something a BT
+           retry can fix. Best-effort here too, for the same reason as the
+           rest of the tree. -->
+      <ForceSuccess>
+        <TuckArm/>
+      </ForceSuccess>
+      <NavigateToTable table_id="{table_id}"/>
+      <Fallback name="DockOrAbort">
+        <DockAtTable table_id="{table_id}"/>
+        <!-- ForceFailure ticks RetreatAndReturn as a recovery side-effect but
+             always reports FAILURE to the parent Fallback regardless of that
+             result, so a failed dock always aborts the task (as it should)
+             rather than accidentally "succeeding" if the recovery retreat
+             happens to report success. Cheaper on Groot2's 20-node free-tier
+             cap than a Sequence+AlwaysFailure pair. -->
+        <ForceFailure>
+          <RetreatAndReturn/>
+        </ForceFailure>
+      </Fallback>
+      <Fallback name="GraspOrRecover">
+        <ReachAndGraspItem item_id="{item_id}"/>
+        <ForceFailure>
+          <RetreatAndReturn/>
+        </ForceFailure>
+      </Fallback>
+      <!-- RetreatAndReturnNode's onResult() already ignores the flaky
+           arm-tuck component and gates only on real base position (see
+           retreat_and_return_node.h) - so, unlike Place/final-tuck below, a
+           FAILURE here means the base genuinely isn't back near spawn, which
+           matters (the next task's navigation starts from here). Retry once
+           - the capability server's own internal fine_dock recovery may not
+           be enough on the first try - before letting it actually fail the
+           task, rather than masking it outright. -->
+      <Fallback name="ReturnToSpawnOrRetryOnce">
+        <RetreatAndReturn/>
+        <RetreatAndReturn/>
+      </Fallback>
+      <!-- place_item_gently() always opens the gripper and detaches the item
+           either way (both its success and failure paths do so
+           unconditionally) - a FAILURE result only means "couldn't find a
+           gentle lowering pose, released from the current height instead",
+           not "item still attached/task incomplete". Best-effort. -->
+      <ForceSuccess>
+        <PlaceItemGently item_id="{item_id}"/>
+      </ForceSuccess>
+      <ForceSuccess>
+        <TuckArm/>
+      </ForceSuccess>
+    </Sequence>
+  </BehaviorTree>
+</root>

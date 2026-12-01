@@ -1,0 +1,7 @@
+# Coarse move_base drive toward the given table's approach waypoint (not yet
+# the precise dock point - see DockAtTable for that).
+string table_id
+---
+bool success
+float32 distance_remaining
+---

@@ -1,0 +1,3 @@
+<launch>
+  <node pkg="husky_bt_orchestrator" type="bt_orchestrator_node" name="bt_orchestrator_node" output="screen"/>
+</launch>

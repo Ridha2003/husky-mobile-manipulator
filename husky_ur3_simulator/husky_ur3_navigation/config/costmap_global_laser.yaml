@@ -7,4 +7,3 @@ inflation:
 plugins:
   - {name: obstacles_laser,           type: "costmap_2d::ObstacleLayer"}
   - {name: inflation,                 type: "costmap_2d::InflationLayer"}
-  - {name: virtual,                    type: "virtual_navigation_layers::VirtualLayer"}

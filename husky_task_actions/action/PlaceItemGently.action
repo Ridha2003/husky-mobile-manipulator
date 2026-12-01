@@ -1,0 +1,6 @@
+# Lower the arm to a low candidate pose and release the given item, rather
+# than dropping it from wherever 'home' happens to be.
+string item_id
+---
+bool success
+---

@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<!-- Full fetch-task demo: big_room world + Husky/UR5 + random obstacles,
+     MoveIt, move_base, capability server, BT orchestrator, optional GUI.
+     Requires gazebo_ros_link_attacher (loaded as a world plugin) and
+     behaviortree_cpp v4. Attach Groot2 to port 1667 to watch the tree.
+
+     MoveIt is included piecewise instead of via Omni_control_ur5.launch: that
+     file (planning_context_ur5 with load_robot_description=true) overwrites
+     /robot_description with MoveIt's own URDF, which hardcodes the /husky
+     namespace. Launched alongside Gazebo it races the robot spawn, so the
+     robot ends up spawned under /husky and none of the controllers
+     (/arm_controller, /husky_velocity_controller) appear where everything
+     expects them. It also pulls in ar_track_alvar, which the fetch task
+     doesn't use (it reads ground-truth poses from Gazebo). -->
+<launch>
+  <arg name="gui" default="true"/>
+  <arg name="obstacle_seed" default=""/>
+
+  <include file="$(find husky_ur3_gazebo)/launch/husky_ur3_big_room_ur5.launch">
+    <arg name="obstacle_seed" value="$(arg obstacle_seed)"/>
+  </include>
+
+  <!-- move_group_ur5 includes planning_context_ur5 itself, and defaults
+       load_robot_description to true - must be false here (see header). -->
+  <include file="$(find husky_ur3_gripper_moveit_config)/launch/move_group_ur5.launch">
+    <arg name="load_robot_description" value="false"/>
+    <arg name="allow_trajectory_execution" value="true"/>
+    <arg name="fake_execution" value="false"/>
+    <arg name="info" value="true"/>
+  </include>
+  <include file="$(find husky_ur3_gripper_moveit_config)/launch/moveit_rviz.launch">
+    <arg name="rviz_config" value="$(find husky_ur3_gripper_moveit_config)/launch/Omni_control.rviz"/>
+  </include>
+
+  <include file="$(find husky_ur3_navigation)/launch/move_base.launch">
+    <arg name="no_static_map" value="true"/>
+  </include>
+
+  <!-- The server waits for move_group, move_base and the link attacher itself,
+       so start order does not matter. -->
+  <node pkg="husky_ur3_gripper_moveit_config" type="task_capability_server.py"
+        name="task_capability_server" output="screen"/>
+
+  <include file="$(find husky_bt_orchestrator)/launch/bt_orchestrator.launch"/>
+
+  <node pkg="husky_ur3_gripper_moveit_config" type="task_gui.py"
+        name="task_gui" output="screen" if="$(arg gui)"/>
+</launch>
