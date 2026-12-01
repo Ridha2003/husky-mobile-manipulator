@@ -74,6 +74,29 @@ poses, logged contact pairs) tells a real fix from a test that passed by chance.
 
 More screenshots, including the defects as they appeared, are in [`docs/images`](docs/images).
 
+## Code
+
+| package | what it is |
+|---|---|
+| [`husky_ur3_simulator`](husky_ur3_simulator) | Simulation base (Husky + UR3/UR5 + gripper, Gazebo, MoveIt, navigation) with this project's changes: UR5 fixes, `big_room.world`, item models, [`task_assignment.py`](husky_ur3_simulator/husky_ur3_gripper_moveit_config/scripts/task_assignment.py), the capability server and the Tk GUI |
+| [`husky_task_actions`](husky_task_actions) | actionlib definitions for the six task phases |
+| [`husky_bt_orchestrator`](husky_bt_orchestrator) | BT.CPP v4 orchestrator node and the [`fetch_item.xml`](husky_bt_orchestrator/trees/fetch_item.xml) tree |
+
+**What is mine vs. the base.** The simulator builds on
+[husky_ur_simulator](https://github.com/Sungwwoo/husky_ur_simulator) by SungWoo Yang and TaeHyeon Kim
+(Kyung Hee University, MIT license). The repository history keeps the two apart: one commit imports the
+original unmodified, and the next commit holds all of this project's changes
+([see the diff](https://github.com/Ridha2003/husky-mobile-manipulator/commit/d30034b)).
+
+**Run it** (ROS Noetic, Ubuntu 20.04). Clone into `catkin_ws/src` together with
+[BehaviorTree.CPP v4](https://github.com/BehaviorTree/BehaviorTree.CPP) and
+[gazebo_ros_link_attacher](https://github.com/pal-robotics/gazebo_ros_link_attacher), then:
+
+```bash
+catkin_make && source devel/setup.bash
+roslaunch husky_bt_orchestrator fetch_demo.launch     # gui:=false to skip the Tk picker
+```
+
 ## Stack
 
 ROS Noetic · Gazebo 11 · MoveIt · move_base · BT.CPP v4 · Groot2 · Python · C++ · Tkinter · RViz
