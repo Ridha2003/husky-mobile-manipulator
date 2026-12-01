@@ -9,7 +9,7 @@
     into husky_task_actions/task_capability_server.py.
   </description>
   <maintainer email="ahmedridha.melayah@medtech.tn">husky</maintainer>
-  <license>BSD</license>
+  <license>MIT</license>
 
   <buildtool_depend>catkin</buildtool_depend>
   <depend>roscpp</depend>

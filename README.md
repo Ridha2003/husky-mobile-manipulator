@@ -97,6 +97,11 @@ catkin_make && source devel/setup.bash
 roslaunch husky_bt_orchestrator fetch_demo.launch     # gui:=false to skip the Tk picker
 ```
 
+## License
+
+MIT, see [`LICENSE`](LICENSE). The simulator base keeps its original MIT license and copyright
+([`husky_ur3_simulator/LICENSE`](husky_ur3_simulator/LICENSE)).
+
 ## Stack
 
 ROS Noetic · Gazebo 11 · MoveIt · move_base · BT.CPP v4 · Groot2 · Python · C++ · Tkinter · RViz
